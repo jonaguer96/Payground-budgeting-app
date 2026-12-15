@@ -91,9 +91,7 @@ struct MonthListView: View {
                 .padding(.leading)
             }
             .navigationDestination(item: $selectedMonth) { month in
-                //TODO: replace with MonthDetailView later
-                                Text("Detail for \(month.name)")
-                                    .foregroundStyle(.white)
+                MonthDetailView(month: month)
             }
         }
         .sheet(item: $newMonth) { month in
