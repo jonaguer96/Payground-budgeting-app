@@ -21,7 +21,7 @@ struct MonthListView: View {
                     .ignoresSafeArea()
                 
                 VStack(alignment: .leading){
-                    Text("Yearly View")
+                    Text("Year")
                         .font(Font.screenHeading)
                         .foregroundStyle(Color.white)
                     
