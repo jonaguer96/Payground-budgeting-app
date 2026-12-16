@@ -13,6 +13,7 @@ struct MonthDetailView: View {
     @Environment(\.modelContext) private var context
     @State private var payFrequency: String = "weekly" // "weekly" or "biweekly"
     @State private var payDay: Int = 4 // 1 = Sun...7 = Sat.
+    @State private var selectedPaycheck: Paycheck?
     
     // Sorted paychecks so the list is always in date order.
     private var sortedPaychecks: [Paycheck] {
@@ -32,7 +33,10 @@ struct MonthDetailView: View {
         }
         .navigationTitle(month.name)
         .navigationBarTitleDisplayMode(.inline)
-    }
+        .navigationDestination(item: $selectedPaycheck) { paycheck in
+            PaycheckDetailView(paycheck: paycheck)
+        }}
+    
     // First time setup
     private var setupView: some View {
         VStack(spacing: 24) {
@@ -93,6 +97,9 @@ struct MonthDetailView: View {
                         .padding()
                         .background(Color.black.opacity(0.3))
                         .cornerRadius(12)
+                        .onTapGesture {
+                            selectedPaycheck = paycheck
+                        }
                     }
                 }
                 .padding()

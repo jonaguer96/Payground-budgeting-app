@@ -31,7 +31,6 @@ struct MonthListView: View {
                             VStack(alignment: .leading, spacing: 26) {
                                 
                                 ForEach(months) { month in
-                                    // TODO: replace with MonthCardView later
                                     VStack(alignment: .leading) {
                                         Text(month.name)
                                             .font(.title2)
@@ -55,7 +54,7 @@ struct MonthListView: View {
                         }
                     }
                     else {
-                        // No projects
+                        // No months to show
                         Spacer()
                         HStack {
                             Spacer()
