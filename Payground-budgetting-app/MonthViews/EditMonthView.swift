@@ -12,12 +12,13 @@ struct EditMonthView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     
+    @State private var showConfirmation: Bool = false
+    @State private var selectedYear: Int = 2027
+    @State private var selectedMonth: Int = 1
+    
     var month: Month
     var isEditMode: Bool
-    
-    @State private var monthName: String = ""
-    @State private var showConfirmation: Bool = false
-    
+
     var body: some View {
         ZStack {
             Color.black
@@ -29,15 +30,42 @@ struct EditMonthView: View {
                     .foregroundStyle(.white)
                 
                 HStack {
-                    TextField("Month name", text: $monthName)
-                        .textFieldStyle(.roundedBorder)
+                    Picker("Month", selection: $selectedMonth) {
+                        ForEach(1...12, id: \.self) { month in
+                            Text(monthName(for: month)).tag(month)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    
+                    Picker("Year", selection: $selectedYear) {
+                        ForEach(2024...2124, id: \.self) { year in
+                            Text(String(year)).tag(year)
+                        }
+                    }
+                    .pickerStyle(.menu)
                     
                     Button(isEditMode ? "Save" : "Add") {
+                        var components = DateComponents()
+                            components.year = selectedYear
+                            components.month = selectedMonth
+                            components.day = 1
+
                         if isEditMode {
-                            month.name = monthName
+                            // If in isEditMode then,
+
+                            if let firstDay = Calendar.current.date(from: components) {
+                                month.startDate = firstDay
+                                month.name = monthName(for: selectedMonth) + " \(selectedYear)"
+                            }
                         } else {
+                            // if not on isEditMode, then Add it!
                             withAnimation {
-                                month.name = monthName
+
+                                
+                                if let firstDay = Calendar.current.date(from: components) {
+                                    month.startDate = firstDay
+                                    month.name = monthName(for: selectedMonth) +  " \(selectedYear)"
+                                }
                                 context.insert(month)
                                 try? context.save()
                             }
@@ -46,7 +74,6 @@ struct EditMonthView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(.blue)
-                    .disabled(monthName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     
                     if isEditMode {
                         Button("Delete") {
@@ -67,9 +94,6 @@ struct EditMonthView: View {
                 }
                 dismiss()
             }
-        }
-        .onAppear {
-            monthName = month.name
         }
         .padding(.horizontal)
         .padding(.top)

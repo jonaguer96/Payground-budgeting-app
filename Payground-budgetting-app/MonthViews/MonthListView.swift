@@ -35,7 +35,7 @@ struct MonthListView: View {
                                         Text(month.name)
                                             .font(.title2)
                                             .foregroundStyle(.white)
-                                        Text(month.startDate, style: .date)
+                                        Text("\(month.paycheck.count) paychecks")
                                             .font(.subheadline)
                                             .foregroundStyle(.white.opacity(0.8))
                                     }
